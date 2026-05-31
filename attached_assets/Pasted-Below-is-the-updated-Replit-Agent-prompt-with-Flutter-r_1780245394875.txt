@@ -1,0 +1,891 @@
+Below is the updated **Replit Agent prompt** with **Flutter removed** and replaced with a modern **React + TypeScript web app stack**.
+
+Copy/paste this into **Replit Agent**.
+
+---
+
+# Replit Agent Prompt: Build FocusBuddy Web App
+
+You are a **Senior React Web App Developer** and **Lead UX/UI Architect** with strong experience in wellness, productivity, and habit-building applications.
+
+Build a production-ready responsive web app called **FocusBuddy** inside this Replit workspace.
+
+FocusBuddy is a calming, anti-anxiety, gamified focus web application that helps users reduce doomscrolling by growing a peaceful virtual garden through focused time.
+
+The app should run perfectly in **Replit Web Preview**.
+
+---
+
+## Tech Stack
+
+Use this stack:
+
+```txt
+React
+TypeScript
+Vite
+Tailwind CSS
+Framer Motion
+Zustand
+React Router
+IndexedDB/localForage
+Howler.js or native HTML5 Audio
+date-fns
+lucide-react
+```
+
+Do **not** use Flutter.
+
+Do **not** use mobile-native APIs.
+
+This is a responsive **web app / PWA-ready project**.
+
+---
+
+## Replit Requirements
+
+Create or update:
+
+```txt
+.replit
+package.json
+vite.config.ts
+tsconfig.json
+tailwind.config.js
+postcss.config.js
+index.html
+src/
+```
+
+Use this run command:
+
+```bash
+npm run dev -- --host 0.0.0.0 --port 3000
+```
+
+`.replit` should use:
+
+```txt
+run = "npm run dev -- --host 0.0.0.0 --port 3000"
+```
+
+The app must run successfully in Replit web preview.
+
+---
+
+## App Name
+
+```txt
+FocusBuddy
+```
+
+---
+
+## Product Philosophy
+
+FocusBuddy helps users combat digital burnout and doomscrolling through **positive reinforcement**, not punishment.
+
+Core values:
+
+```txt
+Zero shame
+Zero guilt
+Gentle growth
+Emotional safety
+Supportive language only
+```
+
+If a user leaves or interrupts a focus session early, show this exact message:
+
+```txt
+It's okay, today was tough. Let's try again tomorrow 🌱
+```
+
+Never use guilt-based wording.
+
+---
+
+## Visual Design System
+
+Use only calm, natural colors:
+
+```ts
+softSageGreen = "#A8B5A2"
+creamBeige = "#F8F4ED"
+warmTaupe = "#8C7A6B"
+softWhite = "#FFFFFB"
+mutedSage = "#94A78D"
+lightSage = "#C5D1BE"
+paleGreen = "#E8EDE5"
+deepTaupe = "#6B5D52"
+```
+
+Avoid:
+
+```txt
+No red alerts
+No aggressive colors
+No harsh contrast
+No shame-based language
+```
+
+UI style:
+
+```txt
+Soft neumorphic
+Minimalist
+Generous whitespace
+Organic rounded shapes
+Subtle shadows
+Calming micro-interactions
+Responsive layout
+```
+
+Header layout:
+
+```txt
+[Bonsai Logo]     FocusBuddy     [Profile Avatar]
+```
+
+Use a simple bonsai/tree icon placeholder for now.
+
+---
+
+## Required Folder Structure
+
+Create this project structure:
+
+```txt
+src/
+├── main.tsx
+├── App.tsx
+├── index.css
+├── routes/
+│   └── AppRouter.tsx
+├── core/
+│   ├── constants/
+│   │   ├── colors.ts
+│   │   ├── spacing.ts
+│   │   └── strings.ts
+│   ├── utils/
+│   │   ├── responsive.ts
+│   │   ├── durationFormatter.ts
+│   │   ├── dateHelper.ts
+│   │   └── growthCalculator.ts
+│   ├── storage/
+│   │   ├── localDb.ts
+│   │   └── storageKeys.ts
+│   ├── services/
+│   │   ├── audioService.ts
+│   │   ├── focusDetectionService.ts
+│   │   └── backgroundTimerService.ts
+│   └── components/
+│       ├── AppHeader.tsx
+│       ├── BottomNavigation.tsx
+│       ├── NeumorphicCard.tsx
+│       ├── NeumorphicButton.tsx
+│       └── ResponsiveContainer.tsx
+├── features/
+│   ├── focus-oasis/
+│   │   ├── models/
+│   │   │   └── focusSession.ts
+│   │   ├── store/
+│   │   │   └── focusTimerStore.ts
+│   │   ├── components/
+│   │   │   ├── CircularTimerSlider.tsx
+│   │   │   ├── DurationChip.tsx
+│   │   │   ├── DurationChipsRow.tsx
+│   │   │   ├── PlantAnimation.tsx
+│   │   │   ├── BreathingBackground.tsx
+│   │   │   ├── SoundSelector.tsx
+│   │   │   └── FocusControls.tsx
+│   │   └── pages/
+│   │       └── FocusOasisPage.tsx
+│   ├── garden/
+│   │   ├── models/
+│   │   │   └── plant.ts
+│   │   ├── store/
+│   │   │   └── gardenStore.ts
+│   │   ├── utils/
+│   │   │   └── unlockLogic.ts
+│   │   └── pages/
+│   │       └── GardenPage.tsx
+│   ├── zen-history/
+│   │   ├── models/
+│   │   │   └── streakData.ts
+│   │   ├── store/
+│   │   │   └── historyStore.ts
+│   │   └── pages/
+│   │       └── ZenHistoryPage.tsx
+│   └── profile/
+│       ├── models/
+│       │   └── appUser.ts
+│       ├── store/
+│       │   └── profileStore.ts
+│       └── pages/
+│           └── ProfilePage.tsx
+└── types/
+    └── common.ts
+```
+
+---
+
+## Required Data Models
+
+Create TypeScript interfaces/types.
+
+### `AppUser`
+
+File:
+
+```txt
+src/features/profile/models/appUser.ts
+```
+
+Fields:
+
+```ts
+id: string
+displayName: string
+avatarUrl?: string
+totalZenMinutes: number
+currentStreak: number
+longestStreak: number
+plantsUnlocked: number
+streakFreezesAvailable: number
+createdAt: string
+lastActiveDate?: string
+isPremium: boolean
+syncStatus: SyncStatus
+serverUserId?: string
+```
+
+---
+
+### `FocusSession`
+
+File:
+
+```txt
+src/features/focus-oasis/models/focusSession.ts
+```
+
+Fields:
+
+```ts
+id: string
+userId: string
+targetDurationMinutes: number
+actualDurationSeconds: number
+startedAt: string
+completedAt?: string
+status: SessionStatus
+plantIdGrown?: string
+growthPointsEarned: number
+ambientSound?: AmbientSound
+syncStatus: SyncStatus
+serverSessionId?: string
+```
+
+Include helper functions:
+
+```ts
+getCompletionPercentage(session: FocusSession): number
+isCompleted(session: FocusSession): boolean
+wasInterrupted(session: FocusSession): boolean
+```
+
+---
+
+### `Plant`
+
+File:
+
+```txt
+src/features/garden/models/plant.ts
+```
+
+Fields:
+
+```ts
+id: string
+name: string
+description: string
+rarity: PlantRarity
+type: PlantType
+assetPath: string
+requiredGrowthPoints: number
+currentGrowthPoints: number
+isUnlocked: boolean
+unlockedAt?: string
+totalFocusMinutesInvested: number
+unlockStreakRequirement?: number
+isPremium: boolean
+```
+
+Include helper functions:
+
+```ts
+getGrowthProgress(plant: Plant): number
+isFullyGrown(plant: Plant): boolean
+canUnlockPlant(plant: Plant, currentStreak: number, isPremium: boolean): boolean
+```
+
+---
+
+### `StreakData`
+
+File:
+
+```txt
+src/features/zen-history/models/streakData.ts
+```
+
+Fields:
+
+```ts
+userId: string
+currentStreak: number
+longestStreak: number
+lastActiveDate?: string
+streakFreezesAvailable: number
+streakFreezesUsedThisWeek: number
+weekStartDate: string
+dailyRecords: DailyFocusRecord[]
+syncStatus: SyncStatus
+```
+
+Also create:
+
+```ts
+DailyFocusRecord
+```
+
+Fields:
+
+```ts
+date: string
+focusMinutes: number
+sessionsCompleted: number
+plantIdsGrown: string[]
+usedStreakFreeze: boolean
+```
+
+---
+
+## Shared Types
+
+Create:
+
+```txt
+src/types/common.ts
+```
+
+Include:
+
+```ts
+export type SyncStatus = "synced" | "pending" | "error";
+
+export type SessionStatus =
+  | "notStarted"
+  | "inProgress"
+  | "paused"
+  | "completed"
+  | "interrupted"
+  | "cancelled";
+
+export type AmbientSound =
+  | "rain"
+  | "forest"
+  | "campfire"
+  | "ocean"
+  | "none";
+
+export type PlantRarity =
+  | "common"
+  | "uncommon"
+  | "rare"
+  | "epic"
+  | "legendary"
+  | "mystical";
+
+export type PlantType =
+  | "bonsai"
+  | "flower"
+  | "succulent"
+  | "tree"
+  | "fantasy"
+  | "crystal";
+```
+
+---
+
+## State Management
+
+Use **Zustand**.
+
+Create a complete timer store:
+
+```txt
+src/features/focus-oasis/store/focusTimerStore.ts
+```
+
+The store must support:
+
+```ts
+selectedDurationMinutes
+remainingSeconds
+elapsedSeconds
+plantGrowthProgress
+currentSession
+ambientSound
+gentleMessage
+status
+isInBackground
+
+setDuration(minutes)
+setAmbientSound(sound)
+startSession()
+pauseSession()
+resumeSession()
+cancelSession()
+completeSession()
+interruptSession()
+tick()
+handleBackground()
+handleForeground()
+restoreActiveSession()
+resetSession()
+```
+
+Timer requirements:
+
+```txt
+Duration range: 10–120 minutes
+Quick chips: 10, 15, 25, 45, 60, 90
+Timer ticks every second
+Timer persists session to IndexedDB/localForage
+Timer restores active session on reload
+Timer calculates elapsed time from timestamps if tab was inactive
+Timer gives growth points when completed
+Timer gives partial growth points when interrupted
+```
+
+Use this interruption message exactly:
+
+```ts
+"It's okay, today was tough. Let's try again tomorrow 🌱"
+```
+
+Completion messages:
+
+```ts
+"Beautiful work! Your garden thanks you 🌿"
+"You did it! Another peaceful moment cultivated 🌸"
+"Wonderful focus session! Watch your plant bloom 🌱"
+```
+
+---
+
+## Local Storage / Offline-First
+
+Use **IndexedDB through localForage**.
+
+Create:
+
+```txt
+src/core/storage/localDb.ts
+```
+
+Store:
+
+```txt
+focus_sessions
+plants
+streak_data
+app_user
+active_focus_session
+```
+
+The web app must work offline-first.
+
+All timer, garden, streak, and user data should persist locally.
+
+Prepare fields for future cloud sync but do not implement backend yet.
+
+---
+
+## Background / Tab Inactivity Logic
+
+Since this is a web app, use browser APIs:
+
+```txt
+document.visibilitychange
+window.blur
+window.focus
+beforeunload
+```
+
+Behavior:
+
+- If tab becomes hidden while timer is running, store `backgroundedAt`.
+- When tab becomes visible again, calculate time difference and update elapsed/remaining.
+- If user tries to close/reload during active focus session, persist current state.
+- Do not show harsh warnings.
+- If a session is intentionally interrupted, use the gentle interruption message.
+
+Create:
+
+```txt
+src/core/services/backgroundTimerService.ts
+src/core/services/focusDetectionService.ts
+```
+
+---
+
+## Garden Unlock Logic
+
+Create:
+
+```txt
+src/features/garden/utils/unlockLogic.ts
+```
+
+Rules:
+
+```txt
+Each completed focus session gives growth points
+Interrupted sessions give partial growth points
+Every 5-day streak unlocks a rare plant
+Every 10-day streak unlocks a mystical plant
+Premium plants exist but remain locked by default
+```
+
+Seed plants:
+
+```txt
+Starter Bonsai - common
+Peace Lily - common
+Glowing Sakura - rare, unlock at 5-day streak
+Crystal Bonsai - mystical, unlock at 10-day streak, premium
+```
+
+Create:
+
+```txt
+src/features/garden/store/gardenStore.ts
+```
+
+With:
+
+```ts
+plants
+loadPlants()
+seedPlantsIfNeeded()
+applyGrowthPoints(points)
+evaluateUnlocks(currentStreak, isPremium)
+```
+
+---
+
+## UI / Navigation
+
+Create a responsive app with bottom navigation:
+
+```txt
+Focus Oasis
+Garden
+Zen History
+Profile
+```
+
+Routes:
+
+```txt
+/
+/garden
+/history
+/profile
+```
+
+Only **Focus Oasis** needs rich UI now.
+
+Other pages can be beautiful calming placeholders with basic data.
+
+---
+
+## Focus Oasis Page
+
+Create:
+
+```txt
+src/features/focus-oasis/pages/FocusOasisPage.tsx
+```
+
+It must include:
+
+```txt
+Safe responsive container
+Custom top header
+Large neumorphic circular timer slider
+Duration suggestion chips
+Central growing plant animation placeholder
+Subtle breathing background animation
+White noise selector
+Prominent Start Focus button
+Pause/Resume while running
+Soft Cancel button
+Supportive status messages
+```
+
+Responsive requirements:
+
+```txt
+Works on small phones
+Works on large phones
+Works on tablets
+Works on desktop web
+Works in Replit preview
+No overflow
+Minimum 48px touch targets
+Supports portrait and landscape layouts
+```
+
+---
+
+## UI Components
+
+Create these components:
+
+```txt
+src/core/components/AppHeader.tsx
+src/core/components/BottomNavigation.tsx
+src/core/components/NeumorphicCard.tsx
+src/core/components/NeumorphicButton.tsx
+src/core/components/ResponsiveContainer.tsx
+
+src/features/focus-oasis/components/CircularTimerSlider.tsx
+src/features/focus-oasis/components/DurationChip.tsx
+src/features/focus-oasis/components/DurationChipsRow.tsx
+src/features/focus-oasis/components/PlantAnimation.tsx
+src/features/focus-oasis/components/BreathingBackground.tsx
+src/features/focus-oasis/components/SoundSelector.tsx
+src/features/focus-oasis/components/FocusControls.tsx
+```
+
+Use **Framer Motion** for gentle animations:
+
+```txt
+breathing background
+plant growth
+button press
+card fade-in
+soft pulsing timer
+```
+
+---
+
+## Circular Timer Slider
+
+Build an interactive circular timer slider.
+
+Requirements:
+
+```txt
+Range: 10–120 minutes
+Snap to 5-minute intervals
+Mouse drag support
+Touch drag support
+Shows selected minutes before start
+Shows MM:SS remaining while running
+Soft sage progress ring
+Neumorphic styling
+No harsh colors
+```
+
+---
+
+## Plant Animation
+
+Use a placeholder CSS/React animation for now.
+
+Requirements:
+
+```txt
+Plant grows as plantGrowthProgress increases
+Plant gently sways while timer is running
+Plant dims or sleeps when interrupted
+Use calm visual states
+No sad or punitive imagery
+```
+
+---
+
+## Sound Selector
+
+Create a UI for ambient sounds:
+
+```txt
+Rain
+Forest
+Campfire
+Ocean
+None
+```
+
+Use `Howler.js` or native audio safely.
+
+If audio files are not available, create graceful placeholder behavior.
+
+Do not crash if sound files are missing.
+
+---
+
+## Styling
+
+Use Tailwind CSS.
+
+Configure custom colors in `tailwind.config.js`:
+
+```js
+colors: {
+  sage: "#A8B5A2",
+  cream: "#F8F4ED",
+  taupe: "#8C7A6B",
+  softWhite: "#FFFFFB",
+  mutedSage: "#94A78D",
+  lightSage: "#C5D1BE",
+  paleGreen: "#E8EDE5",
+  deepTaupe: "#6B5D52"
+}
+```
+
+Create reusable classes in `src/index.css`:
+
+```css
+.neumorphic
+.neumorphic-inset
+.soft-card
+.focus-button
+.gentle-shadow
+```
+
+Use rounded corners between:
+
+```txt
+20px–32px
+```
+
+---
+
+## Profile Page
+
+Create a peaceful placeholder profile page showing:
+
+```txt
+Total Zen Hours
+Current Streak
+Plants Unlocked
+Premium suggestion card
+CSR contribution placeholder
+```
+
+CSR copy:
+
+```txt
+Every 500 collective Zen-hours helps plant one real tree.
+```
+
+---
+
+## Zen History Page
+
+Create a peaceful placeholder history page showing:
+
+```txt
+Current streak
+Longest streak
+This week’s focus minutes
+Streak freeze available
+Simple calendar placeholder
+```
+
+Mention:
+
+```txt
+1 automatic Streak Freeze per week
+```
+
+---
+
+## Garden Page
+
+Create a peaceful garden page showing the seeded plants.
+
+Display:
+
+```txt
+Plant name
+Rarity
+Growth progress
+Unlocked/locked state
+Premium locked state
+Focus minutes invested
+```
+
+---
+
+## Accessibility Requirements
+
+Ensure:
+
+```txt
+Buttons have aria-labels
+Touch targets are at least 48px
+Text has readable contrast
+No information relies only on color
+Keyboard navigation works for main buttons
+Reduced motion support if possible
+```
+
+---
+
+## Deliverables
+
+Generate all files.
+
+Then run:
+
+```bash
+npm install
+npm run build
+npm run dev -- --host 0.0.0.0 --port 3000
+```
+
+Fix all errors.
+
+The app must open in Replit web preview.
+
+---
+
+## Final Quality Checklist
+
+Before finishing, verify:
+
+```txt
+No Flutter code exists
+React + TypeScript app compiles
+Vite dev server runs on port 3000
+Bottom navigation works
+Focus timer starts, ticks, pauses, resumes, cancels, completes
+Session persistence works through IndexedDB/localForage
+Reload restores active focus session
+Garden plants are seeded
+Growth points update plants
+Interruption message is gentle
+No red/aggressive colors are used
+UI is responsive with no overflow
+Animations feel calm and smooth
+```
+
+Build FocusBuddy now as a web app.

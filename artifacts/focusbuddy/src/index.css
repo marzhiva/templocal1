@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-primary-border: var(--sidebar-primary-border);
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-accent-border: var(--sidebar-accent-border);
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --background: 38 43% 95%; /* #F8F4ED */
+  --foreground: 26 13% 37%; /* #6B5D52 */
+  
+  --card: 60 100% 99%; /* #FFFFFB */
+  --card-foreground: 26 13% 37%;
+  --card-border: 98 17% 78%; /* #C5D1BE */
+  
+  --popover: 97 18% 91%; /* #E8EDE5 */
+  --popover-foreground: 26 13% 37%;
+  --popover-border: 98 17% 78%;
+  
+  --primary: 101 13% 67%; /* #A8B5A2 */
+  --primary-foreground: 60 100% 99%;
+  
+  --secondary: 104 14% 60%; /* #94A78D */
+  --secondary-foreground: 60 100% 99%;
+  
+  --muted: 97 18% 91%;
+  --muted-foreground: 27 13% 48%; /* #8C7A6B */
+  
+  --accent: 98 17% 78%; /* #C5D1BE */
+  --accent-foreground: 26 13% 37%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  
+  --border: 98 17% 78%;
+  --input: 98 17% 78%;
+  --ring: 101 13% 67%;
+  
+  --sidebar: 97 18% 91%;
+  --sidebar-foreground: 26 13% 37%;
+  --sidebar-border: 98 17% 78%;
+  --sidebar-primary: 101 13% 67%;
+  --sidebar-primary-foreground: 60 100% 99%;
+  --sidebar-accent: 98 17% 78%;
+  --sidebar-accent-foreground: 26 13% 37%;
+  --sidebar-ring: 101 13% 67%;
+
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-serif: 'Lora', Georgia, serif;
+  --app-font-mono: Menlo, monospace;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: 26 13% 15%;
+  --foreground: 38 43% 90%;
+  
+  --card: 26 13% 20%;
+  --card-foreground: 38 43% 90%;
+  --card-border: 26 13% 30%;
+  
+  --popover: 26 13% 20%;
+  --popover-foreground: 38 43% 90%;
+  --popover-border: 26 13% 30%;
+  
+  --primary: 101 13% 50%;
+  --primary-foreground: 60 100% 99%;
+  
+  --secondary: 104 14% 40%;
+  --secondary-foreground: 60 100% 99%;
+  
+  --muted: 26 13% 25%;
+  --muted-foreground: 38 43% 70%;
+  
+  --accent: 26 13% 30%;
+  --accent-foreground: 38 43% 90%;
+  
+  --destructive: 0 62% 30%;
+  --destructive-foreground: 38 43% 90%;
+  
+  --border: 26 13% 30%;
+  --input: 26 13% 30%;
+  --ring: 101 13% 50%;
+  
+  --sidebar: 26 13% 20%;
+  --sidebar-foreground: 38 43% 90%;
+  --sidebar-border: 26 13% 30%;
+  --sidebar-primary: 101 13% 50%;
+  --sidebar-primary-foreground: 60 100% 99%;
+  --sidebar-accent: 26 13% 30%;
+  --sidebar-accent-foreground: 38 43% 90%;
+  --sidebar-ring: 101 13% 50%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .neumorphic { 
+    background: #E8EDE5; 
+    box-shadow: 8px 8px 16px #c8d0c5, -8px -8px 16px #ffffff; 
+    border-radius: 24px; 
+  }
+  .neumorphic-inset { 
+    background: #E8EDE5; 
+    box-shadow: inset 4px 4px 8px #c8d0c5, inset -4px -4px 8px #ffffff; 
+    border-radius: 24px; 
+  }
+  .soft-card { 
+    background: #FFFFFB; 
+    box-shadow: 0 4px 24px rgba(139,181,162,0.12); 
+    border-radius: 20px; 
+    border: 1px solid #C5D1BE; 
+  }
+  .focus-button { 
+    background: linear-gradient(135deg, #A8B5A2, #94A78D); 
+    color: #FFFFFB; 
+    border-radius: 28px; 
+    box-shadow: 0 4px 16px rgba(148,167,141,0.35); 
+  }
+  .gentle-shadow { 
+    box-shadow: 0 2px 12px rgba(107,93,82,0.08); 
+  }
+}
