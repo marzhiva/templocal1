@@ -9,8 +9,8 @@ import { useAuth } from "@workspace/replit-auth-web";
 import { BonsaiLogo } from "@/core/components/BonsaiLogo";
 
 import { FocusOasisPage } from "@/features/focus-oasis/pages/FocusOasisPage";
-import { GardenPage } from "@/features/garden/pages/GardenPage";
-import { ZenHistoryPage } from "@/features/zen-history/pages/ZenHistoryPage";
+import { SharedOasisPage } from "@/features/shared-oasis/pages/SharedOasisPage";
+import { ZenGardenPage } from "@/features/zen-garden/pages/ZenGardenPage";
 import { ProfilePage } from "@/features/profile/pages/ProfilePage";
 
 function AppLayout({ children }: { children: React.ReactNode }) {
@@ -99,8 +99,8 @@ function App() {
         <AppLayout>
           <Switch>
             <Route path="/" component={FocusOasisPage} />
-            <Route path="/garden" component={GardenPage} />
-            <Route path="/history" component={ZenHistoryPage} />
+            <Route path="/shared" component={SharedOasisPage} />
+            <Route path="/garden" component={ZenGardenPage} />
             <Route path="/profile" component={ProfilePage} />
             <Route>
               <div className="flex h-full items-center justify-center text-muted-foreground p-8 text-center">

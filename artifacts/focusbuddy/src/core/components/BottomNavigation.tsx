@@ -1,15 +1,15 @@
 import React from 'react';
 import { Link, useLocation } from 'wouter';
-import { Leaf, Flower2, CalendarDays, UserRound } from 'lucide-react';
+import { TreePine, Users, CalendarDays, UserRound } from 'lucide-react';
 
 export function BottomNavigation() {
   const [location] = useLocation();
 
   const navItems = [
-    { href: '/', icon: Leaf, label: 'Oasis' },
-    { href: '/garden', icon: Flower2, label: 'Garden' },
-    { href: '/history', icon: CalendarDays, label: 'History' },
-    { href: '/profile', icon: UserRound, label: 'Profile' }
+    { href: '/',        icon: TreePine,     label: 'Oasis'   },
+    { href: '/shared',  icon: Users,        label: 'Shared'  },
+    { href: '/garden',  icon: CalendarDays, label: 'Garden'  },
+    { href: '/profile', icon: UserRound,    label: 'Profile' },
   ];
 
   return (
