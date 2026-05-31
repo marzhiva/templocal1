@@ -6,7 +6,7 @@ import { AppHeader } from "@/core/components/AppHeader";
 import { BottomNavigation } from "@/core/components/BottomNavigation";
 import { useFocusTimerStore } from "@/features/focus-oasis/store/focusTimerStore";
 import { useAuth } from "@workspace/replit-auth-web";
-import { Leaf } from "lucide-react";
+import { BonsaiLogo } from "@/core/components/BonsaiLogo";
 
 import { FocusOasisPage } from "@/features/focus-oasis/pages/FocusOasisPage";
 import { GardenPage } from "@/features/garden/pages/GardenPage";
@@ -43,7 +43,7 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
       <div className="flex flex-col items-center gap-8 max-w-sm w-full">
         <div className="flex flex-col items-center gap-3">
           <div className="w-20 h-20 rounded-full bg-[#E8EDE5] flex items-center justify-center shadow-[6px_6px_12px_#c8d0c5,-6px_-6px_12px_#ffffff]">
-            <Leaf size={36} className="text-[#A8B5A2]" />
+            <BonsaiLogo size={52} />
           </div>
           <h1 className="font-serif italic text-3xl text-[#6B5D52]">FocusBuddy</h1>
           <p className="text-[#8C7A6B] text-center text-sm leading-relaxed">
@@ -79,7 +79,7 @@ function LoadingScreen() {
     <div className="min-h-[100dvh] w-full flex items-center justify-center bg-[#F8F4ED]">
       <div className="flex flex-col items-center gap-4">
         <div className="w-12 h-12 rounded-full bg-[#E8EDE5] flex items-center justify-center animate-pulse">
-          <Leaf size={22} className="text-[#A8B5A2]" />
+          <BonsaiLogo size={30} />
         </div>
         <p className="text-[#8C7A6B] text-sm">Tending your garden…</p>
       </div>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useAuth } from '@workspace/replit-auth-web';
-import { Leaf } from 'lucide-react';
+import { BonsaiLogo } from '@/core/components/BonsaiLogo';
 
 export function AppHeader() {
   const { user } = useAuth();
@@ -13,8 +13,8 @@ export function AppHeader() {
   return (
     <header className="h-16 w-full flex items-center justify-between px-6 bg-[#F8F4ED] gentle-shadow z-10 sticky top-0">
       <div className="flex items-center gap-2">
-        <div className="w-8 h-8 rounded-full bg-[#E8EDE5] flex items-center justify-center text-[#A8B5A2]">
-          <Leaf size={18} />
+        <div className="w-9 h-9 flex items-center justify-center">
+          <BonsaiLogo size={36} />
         </div>
         <span className="font-serif italic font-medium text-[#6B5D52] text-xl">FocusBuddy</span>
       </div>
